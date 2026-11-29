@@ -1,0 +1,18 @@
+PEAK Trainer redistribue les composants suivants (pack « BepInExPack_PEAK ») :
+
+- BepInEx — chargeur de mods Unity. Licence : LGPL-2.1.
+  https://github.com/BepInEx/BepInEx
+- UnityDoorstop (winhttp.dll) — lanceur de BepInEx. Licence : LGPL-2.1.
+  https://github.com/NeighTools/UnityDoorstop
+- HarmonyX — patchs de méthodes à l'exécution. Licence : MIT.
+  https://github.com/BepInEx/HarmonyX
+- MonoMod (RuntimeDetour, Utils). Licence : MIT.
+  https://github.com/MonoMod/MonoMod
+- Mono.Cecil. Licence : MIT.
+  https://github.com/jbevain/cecil
+
+Ces composants ne sont pas modifiés. Leur code source et le texte complet de leurs
+licences sont disponibles aux adresses ci-dessus.
+
+PEAK est un jeu de Landfall et Aggro Crab. PEAK Trainer n'est ni affilié ni approuvé
+par ses éditeurs.

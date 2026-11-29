@@ -1,0 +1,19 @@
+PEAK Trainer — guide rapide
+===========================
+
+1. Lance PEAK : raccourci « PEAK Trainer » du Bureau, ou PEAK dans Steam.
+2. En jeu, appuie sur Inser (ou F1) : le menu s'ouvre.
+3. Page Accueil : raccourcis et préréglages en un clic.
+   Ctrl+F pour chercher n'importe quelle option.
+
+Raccourcis clavier (modifiables dans Réglages) :
+  Inser / F1  menu            F6   super saut
+  F2          vol             F7   caméra libre
+  F3          invincible      F8   se réanimer
+  F4          TP au viseur    F9   noclip
+  F5          soigner         F10  caméra 3e personne
+
+Multijoueur : certaines actions (ramener ou soigner un autre joueur, changer de biome
+pour tout le groupe, figer la lave ou les créatures) ne marchent que pour l'hôte.
+
+Désinstaller : Paramètres Windows > Applications > PEAK Trainer.

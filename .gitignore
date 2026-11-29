@@ -1,0 +1,17 @@
+# Sorties de compilation
+bin/
+obj/
+tools/Publicizer/bin/
+dist/
+
+# Copie "publicisée" du code du jeu (générée par build.ps1) : ne jamais la publier
+lib/
+
+# BepInEx copié depuis le cache r2modman pour l'installateur (régénéré par build.ps1)
+installer/payload/
+
+# Divers
+.vs/
+*.user
+*.suo
+Thumbs.db

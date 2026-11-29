@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>PeakTrainer</AssemblyName>
+    <RootNamespace>PeakTrainer</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>2.0.0</Version>
+    <DebugType>embedded</DebugType>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <NoWarn>$(NoWarn);CS0618;CS0436;MSB3277;MSB3243</NoWarn>
+
+    <!-- Chemins (modifiables : dotnet build -p:GameDir=... -p:BepInExDir=...) -->
+    <GameDir Condition="'$(GameDir)'==''">C:\Program Files (x86)\Steam\steamapps\common\PEAK</GameDir>
+    <BepInExDir Condition="'$(BepInExDir)'==''">$(APPDATA)\r2modmanPlus-local\PEAK\profiles\Default\BepInEx</BepInExDir>
+    <ManagedDir>$(GameDir)\PEAK_Data\Managed</ManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Version "publicisée" d'Assembly-CSharp générée par tools/Publicizer (voir build.ps1) -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>..\lib\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExDir)\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExDir)\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(ManagedDir)\UnityEngine*.dll" Exclude="$(ManagedDir)\UnityEngine.UI.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(ManagedDir)\UnityEngine.UI.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Unity.InputSystem.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Unity.RenderPipelines.Core.Runtime.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Photon*.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Zorro*.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Sirenix*.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Assembly-CSharp-firstpass.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\PlatformProviders.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Platforms.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Logo affiché dans le menu (généré par tools/Logo/make-logo.ps1) -->
+    <EmbeddedResource Include="..\assets\logo-128.png" LogicalName="PeakTrainer.logo.png" />
+  </ItemGroup>
+</Project>
