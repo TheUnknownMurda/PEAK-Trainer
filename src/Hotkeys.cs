@@ -64,6 +64,7 @@ namespace PeakTrainer
             if (Down(Cfg.FreecamKey)) Features.ToggleFreeCam();
             if (Down(Cfg.ReviveKey)) G.ReviveSelf();
             if (Down(Cfg.ThirdPersonKey)) Features.ToggleThirdPerson();
+            if (Down(Cfg.ScreenshotKey)) Features.TakeScreenshot();
         }
     }
 }

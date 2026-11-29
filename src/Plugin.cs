@@ -24,7 +24,7 @@ namespace PeakTrainer
     {
         public const string Guid = "com.peaktrainer.mod";
         public const string Name = "PEAK Trainer";
-        public const string Version = "2.0.0";
+        public const string Version = "2.0.1";
 
         internal static ManualLogSource Log;
         internal static Harmony Harmony;

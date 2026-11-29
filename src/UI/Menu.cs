@@ -41,6 +41,38 @@ namespace PeakTrainer
             }
         }
 
+        private static UnityEngine.EventSystems.EventSystem _blockedEventSystem;
+
+        /// <summary>
+        /// Un clic dans la fenêtre ne doit pas atteindre les boutons du jeu (menu principal) :
+        /// on coupe l'EventSystem de Unity tant que la souris survole la fenêtre.
+        /// </summary>
+        internal static void UpdateClickBlock()
+        {
+            bool over = false;
+            if (State.MenuOpen && _placed)
+            {
+                var mouse = UnityEngine.InputSystem.Mouse.current;
+                if (mouse != null)
+                {
+                    float s = Scale;
+                    var p = mouse.position.ReadValue();
+                    over = _rect.Contains(new Vector2(p.x / s, (Screen.height - p.y) / s));
+                }
+            }
+            var es = UnityEngine.EventSystems.EventSystem.current;
+            if (over && es != null && es.enabled)
+            {
+                es.enabled = false;
+                _blockedEventSystem = es;
+            }
+            else if (!over && _blockedEventSystem != null)
+            {
+                if (_blockedEventSystem) _blockedEventSystem.enabled = true;
+                _blockedEventSystem = null;
+            }
+        }
+
         internal static void OpenPage(string page)
         {
             _page = page;
@@ -713,6 +745,7 @@ namespace PeakTrainer
             KeyRow("Caméra libre", Cfg.FreecamKey);
             KeyRow("Se réanimer", Cfg.ReviveKey);
             KeyRow("Caméra 3e personne", Cfg.ThirdPersonKey);
+            KeyRow("Capture d'écran", Cfg.ScreenshotKey);
             W.EndCard();
             Hint("Clique sur une touche puis appuie sur la nouvelle (Échap = aucune).");
 

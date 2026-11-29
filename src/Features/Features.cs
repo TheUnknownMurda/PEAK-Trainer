@@ -480,6 +480,28 @@ namespace PeakTrainer
 
         // ================================================================== Nouveautés 2.0
 
+        /// <summary>
+        /// Capture faite par le jeu (tampon d'image de Unity) : couleurs fidèles, même quand Windows est en HDR
+        /// (les captures du bureau, elles, ressortent délavées ou « flashées »). Le menu ouvert est inclus.
+        /// </summary>
+        internal static void TakeScreenshot()
+        {
+            try
+            {
+                string dir = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "PEAK Trainer");
+                System.IO.Directory.CreateDirectory(dir);
+                string file = System.IO.Path.Combine(dir, $"PEAK_{DateTime.Now:yyyy-MM-dd_HH-mm-ss}.png");
+                ScreenCapture.CaptureScreenshot(file);
+                Plugin.Log.LogInfo("Capture : " + file);
+                Toast.Show("Capture enregistrée dans Images › PEAK Trainer", 2.6f, 0.25f);
+            }
+            catch (Exception e)
+            {
+                Plugin.Log.LogWarning("Capture impossible : " + e.Message);
+                Toast.Show("Capture impossible");
+            }
+        }
+
         internal static void ToggleThirdPerson()
         {
             State.ThirdPerson = !State.ThirdPerson;

@@ -13,6 +13,6 @@ Menu de mods en jeu pour PEAK. Appuie sur **Inser** (ou **F1**) pour l'ouvrir.
 - **Affichage** : caméra 3e personne, panneau d'infos (altitude, brume, vitesse), ESP, FOV.
 
 Raccourcis : F2 vol · F3 invincible · F4 TP au viseur · F5 soigner · F6 super saut · F7 caméra libre ·
-F8 se réanimer · F9 noclip · F10 3e personne.
+F8 se réanimer · F9 noclip · F10 3e personne · F11 capture d'écran.
 
 En multijoueur, certaines actions sont réservées à l'hôte (le jeu les refuse sinon).

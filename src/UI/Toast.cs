@@ -14,9 +14,11 @@ namespace PeakTrainer
 
         private static readonly List<Entry> Entries = new List<Entry>();
 
-        internal static void Show(string text, float seconds = 2.6f)
+        /// <param name="delay">Décalage d'apparition (ex. pour ne pas figurer dans une capture d'écran).</param>
+        internal static void Show(string text, float seconds = 2.6f, float delay = 0f)
         {
-            Entries.Add(new Entry { Text = text, Start = Time.unscaledTime, Until = Time.unscaledTime + seconds });
+            float start = Time.unscaledTime + delay;
+            Entries.Add(new Entry { Text = text, Start = start, Until = start + seconds });
             if (Entries.Count > 4) Entries.RemoveAt(0);
         }
 
@@ -30,6 +32,7 @@ namespace PeakTrainer
             for (int i = Entries.Count - 1; i >= 0; i--)
             {
                 var e = Entries[i];
+                if (e.Start > Time.unscaledTime) continue;
                 var size = Theme.LabelBold.CalcSize(new GUIContent(e.Text));
                 float t = Mathf.Clamp01((Time.unscaledTime - e.Start) / 0.15f);
                 var r = new Rect((w - size.x - 48f) / 2f, y - 38f + (1f - t) * 10f, size.x + 48f, 38f);

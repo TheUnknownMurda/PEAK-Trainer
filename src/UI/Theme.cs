@@ -181,8 +181,9 @@ namespace PeakTrainer
         internal static Color A(Color c, float a) => new Color(c.r, c.g, c.b, a);
 
         /// <summary>
-        /// Les fonds IMGUI de PEAK ressortent plus clairs que demandé (rendu linéaire / shader GUI) :
-        /// correction choisie dans Réglages (0 = brut, 1 = linéaire, 2 = moitié, 3 = linéaire + moitié).
+        /// Correction optionnelle des fonds (Réglages) : 0 = aucune (vérifié au pixel près dans le jeu),
+        /// 1 = linéaire, 2 = moitié, 3 = linéaire + moitié. Attention : sur un bureau Windows en HDR,
+        /// les captures d'écran du bureau sont surexposées ; seule la capture du trainer (F11) est fidèle.
         /// </summary>
         internal static Color Fix(Color c)
         {

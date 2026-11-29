@@ -159,6 +159,8 @@ namespace PeakTrainer
             Tog(vw, "Caméra", "Lampe torche", "Y voir clair la nuit.", Cfg.Torch);
             Tog(vw, "Infos à l'écran", "Panneau d'infos", "Altitude, biome, brume, vitesse et FPS en haut à droite.", Cfg.InfoPanel);
             Tog(vw, "Infos à l'écran", "Rappel de la touche du menu", "Petit texte en haut à gauche.", Cfg.Watermark);
+            Act(vw, "Infos à l'écran", "Capture d'écran", "Faite par le jeu, couleurs fidèles même en HDR. Dans Images › PEAK Trainer.",
+                "Capturer", Features.TakeScreenshot, Cfg.ScreenshotKey, Btn.Secondary, Theme.ICamera);
             Tog(vw, "ESP (à travers les murs)", "Joueurs", "Nom, état et distance.", Cfg.EspPlayers);
             Tog(vw, "ESP (à travers les murs)", "Objets au sol", null, Cfg.EspItems);
             Tog(vw, "ESP (à travers les murs)", "Valises fermées", null, Cfg.EspLuggage);

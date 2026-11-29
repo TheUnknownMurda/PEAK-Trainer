@@ -10,7 +10,7 @@ namespace PeakTrainer
 
         // --- Touches (noms de touches du Input System : Insert, F1..F12, Home, Delete, PageUp...) ---
         internal static ConfigEntry<string> MenuKey, MenuKeyAlt, FlyKey, NoclipKey, GodKey, TeleportKey,
-            HealKey, SuperJumpKey, FreecamKey, ReviveKey, ThirdPersonKey;
+            HealKey, SuperJumpKey, FreecamKey, ReviveKey, ThirdPersonKey, ScreenshotKey;
 
         // --- Joueur ---
         internal static ConfigEntry<bool> InfiniteStamina, GodMode, NoFallDamage, NoRagdoll, AutoRevive, InfiniteJumps;
@@ -72,6 +72,7 @@ namespace PeakTrainer
             ReviveKey = file.Bind("Touches", "SeReanimer", "F8", "Se réanimer.");
             NoclipKey = file.Bind("Touches", "Noclip", "F9", "Vol + traverser les murs.");
             ThirdPersonKey = file.Bind("Touches", "TroisiemePersonne", "F10", "Caméra à la 3e personne.");
+            ScreenshotKey = file.Bind("Touches", "Capture", "F11", "Capture d'écran faite par le jeu (Images > PEAK Trainer).");
 
             InfiniteStamina = file.Bind("Joueur", "EnduranceInfinie", false, "");
             GodMode = file.Bind("Joueur", "Invincible", false, "");
@@ -125,7 +126,8 @@ namespace PeakTrainer
             InfoPanel = file.Bind("Visuel", "PanneauInfos", false, "Altitude, biome, brume, vitesse, FPS en haut à droite.");
             ThirdPersonDistance = file.Bind("Visuel", "DistanceTroisiemePersonne", 3.5f, "");
             UiScale = file.Bind("Visuel", "EchelleMenu", 0f, "0 = automatique selon la résolution.");
-            ColorMode = file.Bind("Visuel", "ModeCouleurs", 2, "Correction des couleurs du menu (0 à 3). Change-le si le menu paraît trop clair ou trop sombre.");
+            // Nouvelle clé (l'ancienne « ModeCouleurs » valait 2 par erreur en 2.0.0 : le menu était deux fois trop sombre).
+            ColorMode = file.Bind("Visuel", "CorrectionCouleurs", 0, "Correction des couleurs du menu (0 = aucune, recommandé ; 1 à 3 = essais si le menu paraît trop clair).");
 
             UnlockCosmetics = file.Bind("Deblocages", "TousLesCosmetiques", false, "Local uniquement, rien n'est envoyé à Steam.");
             UnlockAscents = file.Bind("Deblocages", "ToutesLesAscensions", false, "Local uniquement, rien n'est envoyé à Steam.");

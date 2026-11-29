@@ -10,6 +10,7 @@ namespace PeakTrainer
         private void Update()
         {
             Hotkeys.Update();
+            Menu.UpdateClickBlock();
             Features.Tick();
             Esp.Scan();
             Hud.Tick();
